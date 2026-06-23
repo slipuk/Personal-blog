@@ -3,15 +3,21 @@
 {%block title%}Home Page{%endblock%}
 
 {%block content%}
-    {%for post in posts%}
-    <div class="article-item">
-        <a href="/post/{{ post.id }}">
-            {{ post.title }}
-        </a>
+    {%if posts != []%}
+        {%for post in posts%}
+            <div class="article-item">
+                <a href="/post/{{ post.id }}">
+                    {{ post.title }}
+                </a>
 
-        <span class="article-date">
-            {{ post.created_at }}
-        </span>
-    </div>
+                <span class="article-date">
+                    {{ post.created_at }}
+                </span>
+            </div>
     {%endfor%}
+    {%else%}
+        <div class="article-item">
+            <h3>No posts for now...</h3>
+        </div>
+    {%endif%}
 {%endblock%}

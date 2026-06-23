@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My web app{%endblock%}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Admin</a>
+    </nav>
+
+    <main>
+        <div class="header">
+            <h1>Stepan's Personal Blog</h1>
+            {%block add_post%}{%endblock%}
+        </div>
+        {%block content%}{%endblock%}
+    </main>
+    <script>
+    document.addEventListener('click', async (e) => {
+
+        const btn = e.target.closest('.delete-button');
+        if (!btn) return;
+
+        const postId = btn.dataset.id;
+
+        const res = await fetch(`/delete/${postId}`, {
+            method: 'DELETE'
+        });
+
+        if (res.ok) {
+            const item = btn.closest('.article-item');
+            if (item) item.remove();
+        }
+    });
+    </script>
+</body>
+</html>

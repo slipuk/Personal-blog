@@ -1,0 +1,36 @@
+{%extends 'base.html'%}
+
+{%block title%}Admin{%endblock%}
+
+{%block add_post%}
+    <a href="/create" class="add-post-button" title="Add post">
+        <i class="fa-solid fa-plus"></i>
+    </a>
+{%endblock%}
+
+{%block content%}
+    {%for post in posts%}
+    <div class="article-item">
+        <div class="article-title">
+            <a href="/post/{{ post.id }}">
+                {{ post.title }}
+            </a>
+
+            <span class="article-date">
+                {{ post.created_at }}
+            </span>
+        </div>
+        <div class="article-control">
+            <a href="/edit/{{ post.id }}" class="icon-button edit-button">
+                <i class="fa-solid fa-pen"></i>
+            </a>
+
+            <button class="icon-button delete-button"
+                    type="button"
+                    data-id="{{ post.id }}">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+    </div>
+    {%endfor%}
+{%endblock%}

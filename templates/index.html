@@ -1,0 +1,17 @@
+{%extends 'base.html'%}
+
+{%block title%}Home Page{%endblock%}
+
+{%block content%}
+    {%for post in posts%}
+    <div class="article-item">
+        <a href="/post/{{ post.id }}">
+            {{ post.title }}
+        </a>
+
+        <span class="article-date">
+            {{ post.created_at }}
+        </span>
+    </div>
+    {%endfor%}
+{%endblock%}

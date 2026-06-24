@@ -114,7 +114,6 @@ h1{
     border-radius:12px;
 
     background:#f3f6f2;
-    color:#728070;
 
     display:flex;
     justify-content:center;
@@ -122,6 +121,10 @@ h1{
 
     text-decoration:none;
     transition:.2s;
+}
+
+.fa-trash {
+    transform: scale(1.5);
 }
 
 .icon-button:hover{

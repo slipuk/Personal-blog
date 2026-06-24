@@ -3,7 +3,6 @@ from werkzeug.security import check_password_hash
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from datetime import datetime
-from dotenv import load_dotenv
 from functools import wraps
 import secrets
 import time
@@ -72,13 +71,12 @@ class PostManager():
     def update_post(self, post_id, post_description):
         post_list = self.get_posts()
         for post in post_list:
-            if post_id == post_id:
+            if post.id == post_id:
                 post.description = post_description
                 self.write_posts(post_list)
                 return 203
         return 404
         
-load_dotenv()
 app = Flask(__name__, template_folder="templates")
 postman = PostManager()
 

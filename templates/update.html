@@ -1,0 +1,25 @@
+{%extends 'base.html'%}
+
+{%block title%}Update Post{%endblock%}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Update Post</h2>
+
+    <h3>
+        {{ post.title }}
+    </h3>
+    <form method="POST" action="/edit/{{post.id}}" class="post-form">
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="10" required></textarea>
+
+        <button type="submit" class="submit-button">
+            Update
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

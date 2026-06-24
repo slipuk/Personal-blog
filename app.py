@@ -68,6 +68,15 @@ class PostManager():
                 self.write_posts(post_list)
                 return 204
         return 404
+
+    def update_post(self, post_id, post_description):
+        post_list = self.get_posts()
+        for post in post_list:
+            if post_id == post_id:
+                post.description = post_description
+                self.write_posts(post_list)
+                return 203
+        return 404
         
 load_dotenv()
 app = Flask(__name__, template_folder="templates")
@@ -135,11 +144,16 @@ def create_post():
         )
     return render_template("create.html")
 
-
-@app.route("/update")
+@app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
 @admin_required
-def update_post():
-    pass
+def update_post(post_id):
+    if request.method == 'POST':
+        data = request.form
+        postman.update_post(
+            post_id,
+            data["content"]
+        )
+    return render_template("update.html", post = postman.get_post_by_id(post_id))
 
 ### default user side
 @app.route("/")

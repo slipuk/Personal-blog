@@ -18,17 +18,6 @@ The design uses a calm sage color palette with a clean modern layout.
 * Environment-based configuration
 * Responsive layout
 
-## Screenshots
-
-Add screenshots here after deployment.
-
-Example:
-
-* Home page
-* Admin page
-* Create post page
-* Mobile view
-
 ## Tech Stack
 
 ### Backend

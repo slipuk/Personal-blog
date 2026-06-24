@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, Response
+from flask import Flask, render_template, redirect, request, Response
 from werkzeug.security import check_password_hash
 from pathlib import Path
 from dataclasses import dataclass, asdict
@@ -140,6 +140,7 @@ def create_post():
             data["title"],
             data["content"]
         )
+        return admin()
     return render_template("create.html")
 
 @app.route("/edit/<int:post_id>", methods=['GET', 'POST'])
@@ -151,6 +152,7 @@ def update_post(post_id):
             post_id,
             data["content"]
         )
+        return admin()
     return render_template("update.html", post = postman.get_post_by_id(post_id))
 
 ### default user side

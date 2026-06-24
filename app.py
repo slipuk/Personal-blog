@@ -66,7 +66,7 @@ class PostManager():
                 post_list.pop(post_list.index(post))
                 self.write_posts(post_list)
                 return 204
-        return 404
+        return None
 
     def update_post(self, post_id, post_description):
         post_list = self.get_posts()
@@ -75,7 +75,7 @@ class PostManager():
                 post.description = post_description
                 self.write_posts(post_list)
                 return 203
-        return 404
+        return None
         
 app = Flask(__name__, template_folder="templates")
 postman = PostManager()
@@ -118,6 +118,9 @@ def unauthorized():
         }
     )
 
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("404.html")
 
 @app.route("/admin")
 @admin_required
@@ -153,7 +156,10 @@ def update_post(post_id):
             data["content"]
         )
         return admin()
-    return render_template("update.html", post = postman.get_post_by_id(post_id))
+    post = postman.get_post_by_id(post_id)
+    if post == None:
+        return render_template("404.html")
+    return render_template("update.html", post=post)
 
 ### default user side
 @app.route("/")
@@ -164,8 +170,9 @@ def root():
 @app.route("/post/<int:post_id>")
 def render_post(post_id):
     post = postman.get_post_by_id(post_id)
+    if post == None:
+        return render_template("404.html")
     return render_template("post.html", post = post)
-
 
 if __name__ == "__main__":
     app.run(debug=True)

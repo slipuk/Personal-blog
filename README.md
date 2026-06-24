@@ -6,6 +6,10 @@ The project includes a public blog interface and a protected admin panel for cre
 
 The design uses a calm sage color palette with a clean modern layout.
 
+## Project URL
+
+[text](https://roadmap.sh/projects/personal-blog)
+
 ## Features
 
 * Public blog page
